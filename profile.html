@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Личный кабинет | ЗвероАзбука</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/style/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Зверо<span>Азбука</span></a>
+                <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+                <ul class="nav-links" id="navMenu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="news.html"><i class="fas fa-newspaper"></i> Новости</a></li>
+                    <li><a href="catalog.html"><i class="fas fa-book"></i> Каталог букв</a></li>
+                    <li><a href="services.html"><i class="fas fa-user-md"></i> Услуги специалистов</a></li>
+
+                    <li class="auth-links">
+                        <a href="login.html"><i class="fas fa-sign-in-alt"></i> Вход</a>
+                        <a href="register.html"><i class="fas fa-user-plus"></i> Регистрация</a>
+                    </li>
+                    <li class="user-menu">
+                        <span class="user-name"></span>
+                        <a href="profile.html"><i class="fas fa-user-circle"></i> Профиль</a>
+                        <button onclick="userLogout()" class="logout-btn"><i class="fas fa-sign-out-alt"></i>
+                            Выйти</button>
+                    </li>
+                    <li>
+                        <button class="cart-icon" onclick="openCartModal()">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="theme-toggle" onclick="toggleTheme()">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div id="notLoggedIn" style="display: none; text-align: center; padding: 60px 20px;">
+                <i class="fas fa-user-lock" style="font-size: 64px; color: var(--red); margin-bottom: 20px;"></i>
+                <h2><i class="fas fa-exclamation-triangle"></i> Вы не авторизованы</h2>
+                <p>Войдите или зарегистрируйтесь, чтобы следить за прогрессом вашего ребёнка!</p>
+                <a href="login.html" class="btn" style="margin-top: 20px;"><i class="fas fa-sign-in-alt"></i> Войти</a>
+                <a href="register.html" class="btn btn-orange" style="margin-top: 20px;"><i
+                        class="fas fa-user-plus"></i> Зарегистрироваться</a>
+            </div>
+
+            <div id="userProfile" style="display: none;">
+                <div class="profile-container">
+                    <div class="profile-sidebar">
+                        <div class="profile-avatar">
+                            <div class="profile-avatar-img">
+                                <i class="fas fa-mother-child"></i>
+                            </div>
+                            <div class="profile-name" id="profileName">Загрузка...</div>
+                            <div class="profile-relation"><i class="fas fa-user-check"></i> Родитель</div>
+                            <div class="child-card" id="childInfoCard">
+                                <div class="child-name" id="activeChildName"><i class="fas fa-child"></i> Ребёнок:
+                                </div>
+                                <div class="child-age" id="activeChildAge"></div>
+                            </div>
+                        </div>
+                        <div class="profile-menu">
+                            <div class="profile-menu-item active" data-panel="dashboard">
+                                <i class="fas fa-chart-line"></i> Статистика
+                            </div>
+                            <div class="profile-menu-item" data-panel="children">
+                                <i class="fas fa-children"></i> Мои дети
+                            </div>
+                            <div class="profile-menu-item" data-panel="progress">
+                                <i class="fas fa-graduation-cap"></i> Прогресс
+                            </div>
+                            <div class="profile-menu-item" data-panel="achievements">
+                                <i class="fas fa-trophy"></i> Достижения
+                            </div>
+                            <div class="profile-menu-item" data-panel="favorites">
+                                <i class="fas fa-heart"></i> Избранное
+                            </div>
+                            <div class="profile-menu-item" data-panel="orders">
+                                <i class="fas fa-shopping-bag"></i> Заказы
+                            </div>
+                            <div class="profile-menu-item" onclick="userLogout()">
+                                <i class="fas fa-sign-out-alt"></i> Выйти
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-content">
+                        <div id="dashboardPanel" class="panel active">
+                            <h2><i class="fas fa-chart-line"></i> Статистика</h2>
+                            <div class="stats-grid">
+                                <div class="stat-card" onclick="switchPanel('progress')">
+                                    <i class="fas fa-book-open"></i>
+                                    <div class="number" id="learnedLetters">0/33</div>
+                                    <div class="label">Выучено букв</div>
+                                </div>
+                                <div class="stat-card" onclick="switchPanel('achievements')">
+                                    <i class="fas fa-trophy"></i>
+                                    <div class="number" id="achievementsCount">0</div>
+                                    <div class="label">Достижений</div>
+                                </div>
+                                <div class="stat-card" onclick="switchPanel('favorites')">
+                                    <i class="fas fa-heart"></i>
+                                    <div class="number" id="favoritesCount">0</div>
+                                    <div class="label">В избранном</div>
+                                </div>
+                                <div class="stat-card" onclick="switchPanel('orders')">
+                                    <i class="fas fa-shopping-bag"></i>
+                                    <div class="number" id="ordersCount">0</div>
+                                    <div class="label">Заказов</div>
+                                </div>
+                            </div>
+                            <div style="background: var(--light); padding: 20px; border-radius: 20px;">
+                                <h3><i class="fas fa-chart-simple"></i> Общий прогресс</h3>
+                                <div class="progress-bar" style="height: 25px;">
+                                    <div class="progress-fill" id="totalProgressBar"
+                                        style="width: 0%; line-height: 25px; color: white; font-size: 12px;">0%</div>
+                                </div>
+                                <div class="discount-badge" style="margin-top: 15px; display: inline-block;"
+                                    id="discountBadge">
+                                    <i class="fas fa-gift"></i> Скидка 0% на услуги
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="childrenPanel" class="panel">
+                            <h2><i class="fas fa-children"></i> Мои дети</h2>
+                            <button class="add-child-btn" onclick="showAddChildForm()">
+                                <i class="fas fa-plus"></i> Добавить ребёнка
+                            </button>
+                            <div id="addChildForm" class="add-child-form" style="display: none;">
+                                <h3><i class="fas fa-child"></i> Добавить ребёнка</h3>
+                                <div class="form-group">
+                                    <label><i class="fas fa-user"></i> Имя ребёнка</label>
+                                    <input type="text" id="childName" placeholder="Сергей" class="order-form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-calendar"></i> Возраст</label>
+                                    <select id="childAge" class="order-form-control">
+                                        <option value="2">2 года</option>
+                                        <option value="3">3 года</option>
+                                        <option value="4" selected>4 года</option>
+                                        <option value="5">5 лет</option>
+                                        <option value="6">6 лет</option>
+                                        <option value="7">7 лет</option>
+                                    </select>
+                                </div>
+                                <button class="btn-success" onclick="addChild()"><i class="fas fa-save"></i>
+                                    Сохранить</button>
+                                <button class="delete-btn" onclick="hideAddChildForm()" style="margin-left: 10px;"><i
+                                        class="fas fa-times"></i> Отмена</button>
+                            </div>
+                            <div id="childrenList" style="margin-top: 20px;"></div>
+                        </div>
+
+                        <div id="progressPanel" class="panel">
+                            <div class="child-selector" id="childSelector"></div>
+                            <h2><i class="fas fa-graduation-cap"></i> Прогресс обучения</h2>
+                            <div class="letter-progress-grid" id="lettersProgressGrid"></div>
+                            <div
+                                style="background: var(--light); padding: 20px; border-radius: 20px; margin-top: 20px;">
+                                <h3><i class="fas fa-lightbulb"></i>Рекомендации</h3>
+                                <ul id="recommendations"
+                                    style="margin-top: 10px; padding-left: 20px; color: var(--gray);"></ul>
+                            </div>
+                        </div>
+
+                        <div id="achievementsPanel" class="panel">
+                            <div class="child-selector" id="achievementChildSelector"></div>
+                            <h2><i class="fas fa-trophy"></i>Достижения</h2>
+                            <div class="achievement-grid" id="achievementsGrid"></div>
+                        </div>
+
+                        <div id="favoritesPanel" class="panel">
+                            <h2><i class="fas fa-heart"></i> Избранные буквы</h2>
+                            <div id="favoritesList"></div>
+                        </div>
+
+                        <div id="ordersPanel" class="panel">
+                            <h2><i class="fas fa-shopping-bag"></i> Мои заказы</h2>
+                            <div id="ordersList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><i class="fas fa-map-marker-alt"></i> г. Казань, ул. Бутырская, д. 86, оф. 401</p>
+                    <p><i class="fas fa-phone"></i> +7 (939) 344-51-70</p>
+                    <p><i class="fas fa-envelope"></i> info@zveroazbuka.ru</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-telegram"></i> Telegram</a>
+                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                    <a href="#" class="social-link"><i class="fab fa-vk"></i> VK</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <i class="fas fa-copyright"></i> 2024–2026 ЧОУО «Учебно-консультационный центр "Перспектива"»
+            </div>
+        </div>
+    </footer>
+
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h2><i class="fas fa-shopping-cart"></i> Корзина</h2>
+                <button class="cart-modal-close" onclick="closeCartModal()">&times;</button>
+            </div>
+            <div id="cartItemsList" class="cart-items-list"></div>
+            <div id="cartTotalDisplay" class="cart-total"></div>
+            <form id="orderForm">
+                <div class="order-form-group">
+                    <label><i class="fas fa-user"></i> Ваше имя</label>
+                    <input type="text" class="order-form-control" id="clientName" required>
+                </div>
+                <div class="order-form-group">
+                    <label><i class="fas fa-phone"></i> Телефон</label>
+                    <input type="tel" class="order-form-control" id="clientPhone" required>
+                </div>
+                <div class="order-form-group">
+                    <label><i class="fas fa-envelope"></i>Email</label>
+                    <input type="email" class="order-form-control" id="clientEmail">
+                </div>
+                <div class="order-form-group">
+                    <label><i class="fas fa-credit-card"></i> Способ оплаты</label>
+                    <div class="payment-methods">
+                        <label class="payment-method"><input type="radio" name="paymentType" value="cash" checked> <i
+                                class="fas fa-money-bill"></i>Наличные</label>
+                        <label class="payment-method"><input type="radio" name="paymentType" value="card"> <i
+                                class="fas fa-credit-card"></i>Онлайн по карте</label>
+                    </div>
+                </div>
+                <div id="cardDetailsBlock" style="display: none">
+                    <div class="card-details">
+                        <input type="text" class="order-form-control" placeholder="Номер карты">
+                        <div style="display: flex; gap: 10px; margin-top: 10px">
+                            <input type="text" class="order-form-control" placeholder="MM/ГГ">
+                            <input type="password" class="order-form-control" placeholder="CVC">
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="checkout-btn"><i class="fas fa-check-circle"></i> Оформить заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="./assets/js/main.js"></script>
+</body>
+
+</html>

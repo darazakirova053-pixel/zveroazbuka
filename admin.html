@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Админ-панель | ЗвероАзбука</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/style/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Зверо<span>Азбука</span></a>
+                <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+                <ul class="nav-links" id="navMenu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="news.html"><i class="fas fa-newspaper"></i> Новости</a></li>
+                    <li><a href="catalog.html"><i class="fas fa-book"></i> Каталог букв</a></li>
+                    <li><a href="services.html"><i class="fas fa-user-md"></i> Услуги специалистов</a></li>
+
+                    <!-- Блок для НЕ залогиненных пользователей -->
+                    <li class="auth-links">
+                        <a href="login.html">Вход</a>
+                        <a href="register.html">Регистрация</a>
+                    </li>
+                    <!-- Блок для ЗАЛОГИНЕННЫХ пользователей -->
+                    <li class="user-menu">
+                        <span class="user-name"></span>
+                        <a href="profile.html">Профиль</a>
+                        <button onclick="logoutUser()" class="logout-btn">Выйти</button>
+                    </li>
+                    <li>
+                        <button class="cart-icon" onclick="openCartModal()">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="theme-toggle" onclick="toggleTheme()">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Доступ запрещён -->
+            <div id="accessDenied" style="display: none; text-align: center; padding: 60px 20px;">
+                <i class="fas fa-lock" style="font-size: 64px; color: var(--red); margin-bottom: 20px;"></i>
+                <h2>Доступ запрещён</h2>
+                <p>У вас нет прав администратора для доступа к этой странице.</p>
+                <a href="login.html" class="btn" style="margin-top: 20px;">Войти как администратор</a>
+            </div>
+
+            <!-- Админ-панель -->
+            <div id="adminPanel" style="display: none;">
+                <div class="admin-container">
+                    <!-- Боковое меню -->
+                    <div class="admin-sidebar">
+                        <div class="admin-profile">
+                            <div class="admin-avatar">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div class="admin-name" id="adminName">Администратор</div>
+                            <div class="admin-email" id="adminEmail">admin@zveroazbuka.ru</div>
+                        </div>
+                        <div class="admin-menu">
+                            <div class="admin-menu-item active" data-panel="dashboard">
+                                <i class="fas fa-chart-line"></i>Панель управления
+                            </div>
+                            <div class="admin-menu-item" data-panel="users">
+                                <i class="fas fa-users"></i>Пользователи
+                            </div>
+                            <div class="admin-menu-item" data-panel="orders">
+                                <i class="fas fa-shopping-cart"></i>Заказы
+                            </div>
+                            <div class="admin-menu-item" data-panel="letters">
+                                <i class="fas fa-book"></i>Управление буквами
+                            </div>
+                            <div class="admin-menu-item" data-panel="reviews">
+                                <i class="fas fa-star"></i>Отзывы
+                            </div>
+                            <div class="admin-menu-item" data-panel="specialists">
+                                <i class="fas fa-user-md"></i>Специалисты
+                            </div>
+                            <div class="admin-menu-item" data-panel="consultations">
+                                <i class="fas fa-calendar-check"></i>Консультации
+                            </div>
+                            <div class="admin-menu-item" data-panel="settings">
+                                <i class="fas fa-cog"></i>Настройки
+                            </div>
+                            <div class="admin-menu-item" onclick="adminLogout()">
+                                <i class="fas fa-sign-out-alt"></i>Выйти
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Основной контент -->
+                    <div class="admin-content">
+                        <!-- Панель 1: Статистика -->
+                        <div id="dashboardPanel" class="panel active">
+                            <h2><i class="fas fa-chart-line"></i> Статистика сайта</h2>
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <i class="fas fa-users"></i>
+                                    <div class="number" id="totalUsers">0</div>
+                                    <div class="label">Пользователей</div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <div class="number" id="totalOrders">0</div>
+                                    <div class="label">Заказов</div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-book"></i>
+                                    <div class="number" id="totalLetters">0</div>
+                                    <div class="label">Всего букв</div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-star"></i>
+                                    <div class="number" id="totalReviews">0</div>
+                                    <div class="label">Отзывов</div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-user-md"></i>
+                                    <div class="number" id="totalSpecialists">0</div>
+                                    <div class="label">Специалистов</div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <div class="number" id="totalConsultations">0</div>
+                                    <div class="label">Консультаций</div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-book-open"></i>
+                                    <div class="number" id="totalLettersLearned">0</div>
+                                    <div class="label">Изучено букв</div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-heart"></i>
+                                    <div class="number" id="totalFavorites">0</div>
+                                    <div class="label">В избранном</div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-ruble-sign"></i>
+                                    <div class="number" id="totalRevenue">0 ₽</div>
+                                    <div class="label">Выручка</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Панель 2: Пользователи -->
+                        <div id="usersPanel" class="panel">
+                            <h2><i class="fas fa-users"></i> Управление пользователями</h2>
+                            <div class="users-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Имя</th>
+                                            <th>Email</th>
+                                            <th>Телефон</th>
+                                            <th>Роль</th>
+                                            <th>Прогресс</th>
+                                            <th>Дата</th>
+                                            <th>Действия</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="usersList"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Панель 3: Заказы -->
+                        <div id="ordersPanel" class="panel">
+                            <h2><i class="fas fa-shopping-cart"></i> Управление заказами</h2>
+                            <div class="orders-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>№</th>
+                                            <th>Клиент</th>
+                                            <th>Телефон</th>
+                                            <th>Email</th>
+                                            <th>Сумма</th>
+                                            <th>Статус</th>
+                                            <th>Дата</th>
+                                            <th>Действия</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ordersList"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Панель 4: Буквы -->
+                        <div id="lettersPanel" class="panel">
+                            <h2><i class="fas fa-book"></i> Управление буквами</h2>
+                            <button class="btn-success" onclick="showAddLetterForm()" style="margin-bottom: 20px;">
+                                <i class="fas fa-plus"></i> ➕ Добавить букву
+                            </button>
+
+                            <div id="addLetterForm" class="add-letter-form" style="display: none;">
+                                <h3>📝 Добавление новой буквы</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Буква</label>
+                                        <input type="text" id="newLetter" maxlength="1" placeholder="А">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Животное</label>
+                                        <input type="text" id="newAnimal" placeholder="Аист">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Описание</label>
+                                    <textarea id="newDescription" rows="2"
+                                        placeholder="Интересное описание..."></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>URL изображения</label>
+                                        <input type="text" id="newImage" placeholder="./img/letters/animals1.png">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Цвет</label>
+                                        <input type="color" id="newColor" value="#3B82F6">
+                                    </div>
+                                </div>
+                                <button class="btn-success" onclick="addNewLetter()">💾 Сохранить</button>
+                                <button class="delete-btn" onclick="hideAddLetterForm()" style="margin-left: 10px;">❌
+                                    Отмена</button>
+                            </div>
+
+                            <div class="users-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Буква</th>
+                                            <th>Животное</th>
+                                            <th>Цвет</th>
+                                            <th>Действия</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="lettersList"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Панель 5: Отзывы -->
+                        <div id="reviewsPanel" class="panel">
+                            <h2><i class="fas fa-star"></i> Управление отзывами</h2>
+                            <div class="users-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Автор</th>
+                                            <th>Отзыв</th>
+                                            <th>Рейтинг</th>
+                                            <th>Дата</th>
+                                            <th>Действия</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminReviewsList"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Панель 6: Специалисты -->
+                        <div id="specialistsPanel" class="panel">
+                            <h2><i class="fas fa-user-md"></i> Специалисты</h2>
+                            <div class="users-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Имя</th>
+                                            <th>Специальность</th>
+                                            <th>Цена</th>
+                                            <th>Рейтинг</th>
+                                            <th>Стаж</th>
+                                            <th>Действия</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="specialistsList"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Панель 7: Консультации -->
+                        <div id="consultationsPanel" class="panel">
+                            <h2><i class="fas fa-calendar-check"></i> Заявки на консультации</h2>
+                            <div class="users-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Клиент</th>
+                                            <th>Телефон</th>
+                                            <th>Специалист</th>
+                                            <th>Дата</th>
+                                            <th>Статус</th>
+                                            <th>Действия</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="consultationsList"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Панель 8: Настройки -->
+                        <div id="settingsPanel" class="panel">
+                            <h2><i class="fas fa-cog"></i> Настройки сайта</h2>
+                            <div class="form-group">
+                                <label>Название сайта</label>
+                                <input type="text" id="siteTitle" class="order-form-control" value="ЗвероАзбука">
+                            </div>
+                            <div class="form-group">
+                                <label>Телефон поддержки</label>
+                                <input type="text" id="supportPhone" class="order-form-control"
+                                    value="+7 (939) 344-51-70">
+                            </div>
+                            <div class="form-group">
+                                <label>Email поддержки</label>
+                                <input type="email" id="supportEmail" class="order-form-control"
+                                    value="info@zveroazbuka.ru">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Промокод</label>
+                                    <input type="text" id="promoCode" class="order-form-control"
+                                        placeholder="WELCOME10">
+                                </div>
+                                <div class="form-group">
+                                    <label>Скидка по промокоду (%)</label>
+                                    <input type="number" id="promoDiscount" class="order-form-control" value="0" min="0"
+                                        max="100">
+                                </div>
+                            </div>
+                            <button class="btn-success" onclick="saveSettings()">💾 Сохранить настройки</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><i class="fas fa-map-marker-alt"></i> г. Казань, ул. Бутырская, д. 86, оф. 401</p>
+                    <p><i class="fas fa-phone"></i> +7 (939) 344-51-70</p>
+                    <p><i class="fas fa-envelope"></i> info@zveroazbuka.ru</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-telegram"></i> Telegram</a>
+                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                    <a href="#" class="social-link"><i class="fab fa-vk"></i> VK</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <i class="fas fa-copyright"></i> 2024–2026 ЧОУО «Учебно-консультационный центр "Перспектива"»
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модалка корзины -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h2><i class="fas fa-shopping-cart"></i> Корзина</h2>
+                <button class="cart-modal-close" onclick="closeCartModal()">&times;</button>
+            </div>
+            <div id="cartItemsList" class="cart-items-list"></div>
+            <div id="cartTotalDisplay" class="cart-total"></div>
+            <form id="orderForm">
+                <div class="order-form-group"><label>Ваше имя</label><input type="text" class="order-form-control"
+                        id="clientName" required></div>
+                <div class="order-form-group"><label>Телефон</label><input type="tel" class="order-form-control"
+                        id="clientPhone" required></div>
+                <div class="order-form-group"><label>Email</label><input type="email" class="order-form-control"
+                        id="clientEmail"></div>
+                <button type="submit" class="checkout-btn">Оформить заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Подключение скриптов -->
+    <script src="./assets/js/main.js"></script>
+</body>
+
+</html>

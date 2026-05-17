@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- Viewport для адаптивности на мобильных устройствах -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Буква | ЗвероАзбука</title>
+  <!-- Подключение шрифта Montserrat из Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <!-- Font Awesome 6 для иконок (корзина, луна, стрелки и т.д.) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Основной файл стилей проекта -->
+  <link rel="stylesheet" href="./assets/style/style.css" />
+</head>
+
+<body>
+  <!-- ШАПКА САЙТА (HEADER) -->
+  <header>
+    <div class="container">
+      <nav>
+        <!-- Логотип со ссылкой на главную -->
+        <a href="index.html" class="logo">Зверо<span>Азбука</span></a>
+        <!-- Кнопка для открытия мобильного меню (бургер) -->
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <!-- Список навигационных ссылок -->
+        <ul class="nav-links" id="navMenu">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="news.html"><i class="fas fa-newspaper"></i> Новости</a></li>
+          <li>
+            <a href="catalog.html"><i class="fas fa-book"></i> Каталог букв</a>
+          </li>
+          <li>
+            <a href="services.html"><i class="fas fa-user-md"></i> Услуги специалистов</a>
+          </li>
+          <!-- Блок для НЕ залогиненных пользователей -->
+          <li class="auth-links">
+            <a href="login.html">Вход</a>
+            <a href="register.html">Регистрация</a>
+          </li>
+
+          <!-- Блок для ЗАЛОГИНЕННЫХ пользователей -->
+          <li class="user-menu">
+            <span class="user-name"></span>
+            <a href="profile.html">Профиль</a>
+            <button onclick="userLogout()" class="logout-btn">Выйти</button>
+          </li>
+          <li>
+            <!-- Иконка корзины с счётчиком товаров -->
+            <button class="cart-icon" onclick="openCartModal()">
+              <i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span>
+            </button>
+          </li>
+          <li>
+            <!-- Кнопка переключения светлой/тёмной темы -->
+            <button class="theme-toggle" onclick="toggleTheme()">
+              <i class="fas fa-moon"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="container">
+    <!-- Кнопка возврата к каталогу -->
+    <button class="back-btn" onclick="goBack()">
+      <i class="fas fa-arrow-left"></i> Назад к каталогу
+    </button>
+    <!-- Контейнер, куда будет динамически загружена информация о выбранной букве -->
+    <div class="product-wrap" id="productContent"></div>
+    <!-- Кнопка "Молодец! Буква пройдена" - для отметки прогресса -->
+    <div style="text-align: center; margin: 30px 0 50px">
+      <button class="complete-btn" onclick="completeLetter()" id="completeBtn">
+        <i class="fas fa-star"></i> Молодец! Буква пройдена
+      </button>
+    </div>
+  </main>
+
+  <!-- ПОДВАЛ (FOOTER) -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-info">
+          <p><i class="fas fa-map-marker-alt"></i> г. Казань, ул. Бутырская, д. 86, оф. 401</p>
+          <p><i class="fas fa-phone"></i> +7 (939) 344-51-70</p>
+          <p><i class="fas fa-envelope"></i> info@zveroazbuka.ru</p>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-telegram"></i> Telegram</a>
+          <a href="#" class="social-link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <a href="#" class="social-link"><i class="fab fa-vk"></i> VK</a>
+        </div>
+      </div>
+      <div class="footer-copyright">
+        <i class="fas fa-copyright"></i> 2024–2026 ЧОУО «Учебно-консультационный центр "Перспектива"»
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО КОРЗИНЫ -->
+  <div id="cartModal" class="cart-modal">
+    <div class="cart-modal-content">
+      <div class="cart-modal-header">
+        <h2><i class="fas fa-shopping-cart"></i> Корзина</h2>
+        <button class="cart-modal-close" onclick="closeCartModal()">
+          &times;
+        </button>
+      </div>
+      <!-- Список товаров в корзине будет отображаться здесь -->
+      <div id="cartItemsList" class="cart-items-list"></div>
+      <!-- Общая стоимость заказа -->
+      <div id="cartTotalDisplay" class="cart-total"></div>
+      <!-- Форма оформления заказа -->
+      <form id="orderForm">
+        <div class="order-form-group">
+          <label>Ваше имя</label><input type="text" class="order-form-control" id="clientName" placeholder="Иван Иванов"
+            required />
+        </div>
+        <div class="order-form-group">
+          <label>Телефон</label><input type="tel" class="order-form-control" id="clientPhone"
+            placeholder="+7 (999) 123-45-67" required />
+        </div>
+        <div class="order-form-group">
+          <label>Email</label><input type="email" class="order-form-control" id="clientEmail"
+            placeholder="example@mail.ru" />
+        </div>
+        <div class="order-form-group">
+          <label>Способ оплаты</label>
+          <div class="payment-methods">
+            <!-- Радио-кнопки выбора способа оплаты -->
+            <label class="payment-method"><input type="radio" name="paymentType" value="cash" checked />
+              Наличные</label><label class="payment-method"><input type="radio" name="paymentType" value="card" />
+              Онлайн
+              по карте</label>
+          </div>
+        </div>
+        <!-- Блок с реквизитами карты (показывается только при выборе оплаты картой) -->
+        <div id="cardDetailsBlock" style="display: none">
+          <div class="card-details">
+            <input type="text" class="order-form-control" placeholder="Номер карты" />
+            <div style="display: flex; gap: 10px; margin-top: 10px">
+              <input type="text" class="order-form-control" placeholder="MM/ГГ" /><input type="password"
+                class="order-form-control" placeholder="CVC" />
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="checkout-btn">Оформить заказ</button>
+      </form>
+    </div>
+  </div>
+  <script src="./assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Каталог букв | ЗвероАзбука</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="./assets/style/style.css" />
+</head>
+
+<body>
+  <!-- ШАПКА - аналогична product.html, но активный пункт меню "Каталог букв" -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="logo">Зверо<span>Азбука</span></a>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <ul class="nav-links" id="navMenu">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="news.html"><i class="fas fa-newspaper"></i> Новости</a></li>
+          <li>
+            <!-- Класс active подсвечивает текущий пункт меню -->
+            <a href="catalog.html" class="active"><i class="fas fa-book"></i> Каталог букв</a>
+          </li>
+          <li>
+            <a href="services.html"><i class="fas fa-user-md"></i> Услуги специалистов</a>
+          </li>
+          <!-- Блок для НЕ залогиненных пользователей (показываем кнопки входа/регистрации) -->
+          <!-- Блок для НЕ залогиненных пользователей -->
+          <li class="auth-links">
+            <a href="login.html">Вход</a>
+            <a href="register.html">Регистрация</a>
+          </li>
+
+          <!-- Блок для ЗАЛОГИНЕННЫХ пользователей -->
+          <li class="user-menu">
+            <span class="user-name"></span>
+            <a href="profile.html">Профиль</a>
+            <button onclick="userLogout()" class="logout-btn">Выйти</button>
+          </li>
+          <li>
+            <button class="cart-icon" onclick="openCartModal()">
+              <i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="theme-toggle" onclick="toggleTheme()">
+              <i class="fas fa-moon"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ КАТАЛОГА -->
+  <main class="container">
+    <!-- Вкладки: "Все буквы" и "Избранное" -->
+    <div class="tabs-container">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('all')">
+          Все буквы
+        </button>
+        <button class="tab-btn" onclick="switchTab('favorites')">
+          ❤️ Избранное <span id="favTabCount">(0)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ПАНЕЛЬ ФИЛЬТРОВ И ПОИСКА -->
+    <div class="filters-panel">
+      <!-- Поле поиска по букве или названию животного -->
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Поиск по букве или животному..." />
+      </div>
+      <div class="filter-row">
+        <div class="filter-group">
+          <label>Диапазон букв</label>
+          <!-- Выпадающий список для выбора диапазона букв -->
+          <select id="rangeFilter">
+            <option value="all">Все буквы (А-Я)</option>
+            <option value="A-E">А-Е</option>
+            <option value="E-K">Ё-К</option>
+            <option value="L-P">Л-П</option>
+            <option value="R-F">Р-Ф</option>
+            <option value="H-Ya">Х-Я</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Сортировка</label>
+          <!-- Выпадающий список для сортировки результатов -->
+          <select id="sortFilter">
+            <option value="letter">По алфавиту (А→Я)</option>
+            <option value="letterDesc">По алфавиту (Я→А)</option>
+            <option value="animal">По названию животного</option>
+          </select>
+        </div>
+      </div>
+      <!-- Быстрые фильтры-кнопки -->
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-cat="all" onclick="filterByQuick('all')">
+          Все
+        </button>
+        <button class="filter-btn" data-cat="A-8" onclick="filterByQuick('A-8')">
+          А-И
+        </button>
+        <button class="filter-btn" data-cat="K-P" onclick="filterByQuick('K-P')">
+          К-П
+        </button>
+        <button class="filter-btn" data-cat="R-Ya" onclick="filterByQuick('R-Ya')">
+          Р-Я
+        </button>
+        <!-- Кнопка сброса всех фильтров -->
+        <button class="reset-btn" onclick="resetFilters()">Сбросить</button>
+      </div>
+    </div>
+
+    <!-- Информация о количестве найденных букв и избранном -->
+    <div class="results-info">
+      <div id="resultsCount"></div>
+      <div>❤️ Избранное: <span id="favoritesCount">0</span></div>
+    </div>
+
+    <!-- Сетка каталога: сюда динамически подгружаются карточки букв -->
+    <div class="catalog-grid" id="catalogGrid"></div>
+    <!-- Пагинация (постраничная навигация) -->
+    <div class="pagination" id="pagination"></div>
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-info">
+          <p><i class="fas fa-map-marker-alt"></i> г. Казань, ул. Бутырская, д. 86, оф. 401</p>
+          <p><i class="fas fa-phone"></i> +7 (939) 344-51-70</p>
+          <p><i class="fas fa-envelope"></i> info@zveroazbuka.ru</p>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-telegram"></i> Telegram</a>
+          <a href="#" class="social-link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <a href="#" class="social-link"><i class="fab fa-vk"></i> VK</a>
+        </div>
+      </div>
+      <div class="footer-copyright">
+        <i class="fas fa-copyright"></i> 2024–2026 ЧОУО «Учебно-консультационный центр "Перспектива"»
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО КОРЗИНЫ (аналогично product.html) -->
+  <div id="cartModal" class="cart-modal">
+    <div class="cart-modal-content">
+      <div class="cart-modal-header">
+        <h2><i class="fas fa-shopping-cart"></i> Корзина</h2>
+        <button class="cart-modal-close" onclick="closeCartModal()">
+          &times;
+        </button>
+      </div>
+      <div id="cartItemsList" class="cart-items-list"></div>
+      <div id="cartTotalDisplay" class="cart-total"></div>
+      <form id="orderForm">
+        <div class="order-form-group">
+          <label>Ваше имя</label><input type="text" class="order-form-control" id="clientName" placeholder="Иван Иванов"
+            required />
+        </div>
+        <div class="order-form-group">
+          <label>Телефон</label><input type="tel" class="order-form-control" id="clientPhone"
+            placeholder="+7 (999) 123-45-67" required />
+        </div>
+        <div class="order-form-group">
+          <label>Email</label><input type="email" class="order-form-control" id="clientEmail"
+            placeholder="example@mail.ru" />
+        </div>
+        <div class="order-form-group">
+          <label>Способ оплаты</label>
+          <div class="payment-methods">
+            <label class="payment-method"><input type="radio" name="paymentType" value="cash" checked />
+              Наличные</label><label class="payment-method"><input type="radio" name="paymentType" value="card" />
+              Онлайн
+              по карте</label>
+          </div>
+        </div>
+        <div id="cardDetailsBlock" style="display: none">
+          <div class="card-details">
+            <input type="text" class="order-form-control" placeholder="Номер карты" />
+            <div style="display: flex; gap: 10px; margin-top: 10px">
+              <input type="text" class="order-form-control" placeholder="MM/ГГ" style="width: 50%" /><input
+                type="password" class="order-form-control" placeholder="CVC" style="width: 50%" />
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="checkout-btn">Оформить заказ</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./assets/js/main.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Новости и события ЗвероАзбуки">
+    <title>Новости | ЗвероАзбука</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/style/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Зверо<span>Азбука</span></a>
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                <ul class="nav-links" id="navMenu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="news.html" class="active"><i class="fas fa-newspaper"></i> Новости</a></li>
+                    <li>
+                        <a href="catalog.html"><i class="fas fa-book"></i> Каталог букв</a>
+                    </li>
+                    <li>
+                        <a href="services.html"><i class="fas fa-user-md"></i> Услуги специалистов</a>
+                    </li>
+                    <!-- Блок для НЕ залогиненных пользователей -->
+                    <li class="auth-links">
+                        <a href="login.html">Вход</a>
+                        <a href="register.html">Регистрация</a>
+                    </li>
+
+                    <!-- Блок для ЗАЛОГИНЕННЫХ пользователей -->
+                    <li class="user-menu">
+                        <span class="user-name"></span>
+                        <a href="profile.html">Профиль</a>
+                        <button onclick="userLogout()" class="logout-btn">Выйти</button>
+                    </li>
+                    <li>
+                        <!-- Иконка корзины с счётчиком товаров -->
+                        <button class="cart-icon" onclick="openCartModal()">
+                            <i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <!-- Кнопка переключения светлой/тёмной темы -->
+                        <button class="theme-toggle" onclick="toggleTheme()">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container news-page">
+            <div class="page-header">
+                <h1><i class="fas fa-newspaper"></i> Новости и события</h1>
+                <p>Будьте в курсе последних новостей ЗвероАзбуки</p>
+            </div>
+
+            <div class="news-grid" id="newsGrid"></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><i class="fas fa-map-marker-alt"></i> г. Казань, ул. Бутырская, д. 86, оф. 401</p>
+                    <p><i class="fas fa-phone"></i> +7 (939) 344-51-70</p>
+                    <p><i class="fas fa-envelope"></i> info@zveroazbuka.ru</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-telegram"></i> Telegram</a>
+                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                    <a href="#" class="social-link"><i class="fab fa-vk"></i> VK</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <i class="fas fa-copyright"></i> 2024–2026 ЧОУО «Учебно-консультационный центр "Перспектива"»
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно новости -->
+    <div id="newsModal" class="news-modal">
+        <div class="news-modal-content">
+            <div class="news-modal-header">
+                <h2 id="modalNewsTitle"></h2>
+                <button class="news-modal-close" onclick="closeNewsModal()">&times;</button>
+            </div>
+            <div class="news-modal-body" id="modalNewsBody"></div>
+        </div>
+    </div>
+
+    <!-- Модалка корзины -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h2><i class="fas fa-shopping-cart"></i> Корзина</h2>
+                <button class="cart-modal-close" onclick="closeCartModal()">&times;</button>
+            </div>
+            <div id="cartItemsList" class="cart-items-list"></div>
+            <div id="cartTotalDisplay" class="cart-total"></div>
+            <form id="orderForm">
+                <div class="order-form-group">
+                    <label><i class="fas fa-user"></i> Ваше имя</label>
+                    <input type="text" class="order-form-control" id="clientName" required>
+                </div>
+                <div class="order-form-group">
+                    <label><i class="fas fa-phone"></i> Телефон</label>
+                    <input type="tel" class="order-form-control" id="clientPhone" required>
+                </div>
+                <div class="order-form-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" class="order-form-control" id="clientEmail">
+                </div>
+                <div class="order-form-group">
+                    <label><i class="fas fa-credit-card"></i> Способ оплаты</label>
+                    <div class="payment-methods">
+                        <label class="payment-method"><input type="radio" name="paymentType" value="cash" checked> <i
+                                class="fas fa-money-bill"></i> Наличные</label>
+                        <label class="payment-method"><input type="radio" name="paymentType" value="card"> <i
+                                class="fas fa-credit-card"></i> Онлайн по карте</label>
+                    </div>
+                </div>
+                <div id="cardDetailsBlock" style="display: none">
+                    <div class="card-details">
+                        <input type="text" class="order-form-control" placeholder="Номер карты">
+                        <div style="display: flex; gap: 10px; margin-top: 10px">
+                            <input type="text" class="order-form-control" placeholder="MM/ГГ">
+                            <input type="password" class="order-form-control" placeholder="CVC">
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="checkout-btn"><i class="fas fa-check-circle"></i> Оформить заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="./assets/js/main.js"></script>
+
+</body>
+
+</html>

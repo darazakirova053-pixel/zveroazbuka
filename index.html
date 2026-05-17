@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="ЗвероАзбука - интерактивная обучающая платформа для детей" />
+  <title>ЗвероАзбука | Главная</title>
+  <!-- Подключение шрифтов и стилей -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="./assets/style/style.css" />
+</head>
+
+<body>
+  <!-- ==================== ШАПКА САЙТА (HEADER) ==================== -->
+  <header>
+    <div class="container">
+      <nav>
+        <!-- Логотип -->
+        <a href="index.html" class="logo">Зверо<span>Азбука</span></a>
+
+        <!-- Кнопка бургер-меню для мобильных устройств -->
+        <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+
+        <!-- Навигационное меню -->
+        <ul class="nav-links" id="navMenu">
+          <!-- Выпадающее меню "Главная" -->
+          <li class="dropdown" id="homeDropdown">
+            <a href="javascript:void(0)" class="active" id="mainLink">
+              Главная <i class="fas fa-chevron-down"></i>
+            </a>
+            <div class="dropdown-menu" id="dropdownMenu">
+              <a href="#about"><i class="fas fa-info-circle"></i> О нас</a>
+              <a href="#team"><i class="fas fa-users"></i> Наша команда</a>
+              <a href="#reviews"><i class="fas fa-star"></i> Отзывы</a>
+              <a href="#faq"><i class="fas fa-question-circle"></i> Частые вопросы</a>
+              <a href="#contacts"><i class="fas fa-map-marker-alt"></i> Контакты</a>
+              <a href="#feedback"><i class="fas fa-envelope"></i> Обратная связь</a>
+            </div>
+          </li>
+          <li><a href="news.html"><i class="fas fa-newspaper"></i> Новости</a></li>
+          <li>
+            <a href="catalog.html"><i class="fas fa-book"></i> Каталог букв</a>
+          </li>
+          <li>
+            <a href="services.html"><i class="fas fa-user-md"></i> Услуги специалистов</a>
+          </li>
+          <!-- Блок для НЕ залогиненных пользователей -->
+          <li class="auth-links">
+            <a href="login.html">Вход</a>
+            <a href="register.html">Регистрация</a>
+          </li>
+
+          <!-- Блок для ЗАЛОГИНЕННЫХ пользователей -->
+          <li class="user-menu">
+            <span class="user-name"></span>
+            <a href="profile.html">Профиль</a>
+            <button onclick="userLogout()" class="logout-btn">Выйти</button>
+          </li>
+          <li>
+            <!-- Корзина -->
+            <button class="cart-icon" onclick="openCartModal()">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count" id="cartCount">0</span>
+            </button>
+          </li>
+          <li>
+            <!-- Переключатель темы (светлая/темная) -->
+            <button class="theme-toggle" onclick="toggleTheme()">
+              <i class="fas fa-moon"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+  <main class="container">
+    <!-- БЛОК ГЕРОЙ (видеофон + призыв к действию) -->
+    <div class="hero">
+      <video class="hero-video" autoplay loop muted playsinline>
+        <source src="./assets/video/video.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1><i class="fas fa-paw"></i> ЗвероАзбука</h1>
+        <p>
+          Учим буквы от А до Я вместе с животными + консультации логопедов и
+          педагогов
+        </p>
+        <div style="
+              display: flex;
+              gap: 15px;
+              justify-content: center;
+              flex-wrap: wrap;
+            ">
+          <a href="catalog.html" class="btn"><i class="fas fa-book"></i> Изучать буквы</a>
+          <a href="services.html" class="btn btn-orange"><i class="fas fa-headset"></i> Записаться к специалисту</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- СЕКЦИЯ "О НАС" -->
+    <div id="about" class="section">
+      <h2><i class="fas fa-info-circle"></i> О нас</h2>
+      <div class="about-text">
+        <p>
+          <strong>«ЗвероАзбука»</strong> — это уникальный образовательный
+          проект, разработанный в рамках деятельности ЧОУО
+          «Учебно-консультационный центр "Перспектива"».
+        </p>
+      </div>
+      <!-- Карточки с достижениями -->
+      <div class="about-features">
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fas fa-child"></i></div>
+          <div class="feature-text">
+            <h3>1500+ детей</h3>
+            <p>Успешно прошли обучение</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fas fa-book-open"></i></div>
+          <div class="feature-text">
+            <h4>33 буквы</h4>
+            <p>Полный алфавит с животными</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fas fa-star"></i></div>
+          <div class="feature-text">
+            <h4>4.9/5</h4>
+            <p>Средняя оценка родителей</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- СЕКЦИЯ "НАША КОМАНДА" -->
+    <div id="team" class="section">
+      <h2><i class="fas fa-users"></i> Наша команда</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">
+            <img src="./assets/img/8.jpg" alt="Сидорова Анна" onerror="
+                  this.style.display = 'none';
+                  this.parentElement.innerHTML =
+                    '<i class=\'fas fa-user-tie\'></i>';
+                " />
+          </div>
+          <h3>Сидорова Анна Михайловна</h3>
+          <div class="position">Руководитель проекта</div>
+          <div class="bio">Кандидат педагогических наук, стаж 15 лет.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <img src="./assets/img/6.png" alt="Закирова Дарья" onerror="
+                  this.style.display = 'none';
+                  this.parentElement.innerHTML =
+                    '<i class=\'fas fa-chalkboard-user\'></i>';
+                " />
+          </div>
+          <h3>Закирова Дарья Ленаровна</h3>
+          <div class="position">Разработчик и дизайнер</div>
+          <div class="bio">Создала визуальную концепцию ЗвероАзбуки.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <img src="./assets/img/3.jpg" alt="Кузнецова Елена" onerror="
+                  this.style.display = 'none';
+                  this.parentElement.innerHTML =
+                    '<i class=\'fas fa-microphone-alt\'></i>';
+                " />
+          </div>
+          <h3>Кузнецова Елена Павловна</h3>
+          <div class="position">Ведущий логопед</div>
+          <div class="bio">Логопед-дефектолог высшей категории.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- СЕКЦИЯ "ОТЗЫВЫ" (слайдер) -->
+    <div id="reviews" class="section">
+      <h2><i class="fas fa-star"></i> Отзывы родителей</h2>
+      <div class="slider-container">
+        <button class="slider-btn" style="left: 10px" onclick="prevSlide()">
+          ❮
+        </button>
+        <button class="slider-btn" style="right: 10px" onclick="nextSlide()">
+          ❯
+        </button>
+        <div class="slider-track" id="sliderTrack"></div>
+      </div>
+
+      <!-- Форма добавления отзыва -->
+      <div style="
+            margin-top: 40px;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 20px;
+          ">
+        <h3 style="color: var(--blue); margin-bottom: 20px; font-size: 18px">
+          <i class="fas fa-pen"></i> Оставить свой отзыв
+        </h3>
+        <div class="form-row">
+          <div class="form-group" style="flex: 1">
+            <input type="text" id="reviewName" placeholder="Ваше имя" style="
+                  width: 100%;
+                  padding: 12px;
+                  border-radius: 30px;
+                  border: 2px solid var(--border-light);
+                  background: var(--white);
+                  font-size: 14px;
+                " />
+          </div>
+          <div class="form-group" style="flex: 1">
+            <select id="reviewRating" style="
+                  width: 100%;
+                  padding: 12px;
+                  border-radius: 30px;
+                  border: 2px solid var(--border-light);
+                  background: var(--white);
+                  font-size: 14px;
+                ">
+              <option value="5">★★★★★ (5 звёзд)</option>
+              <option value="4">★★★★☆ (4 звезды)</option>
+              <option value="3">★★★☆☆ (3 звезды)</option>
+              <option value="2">★★☆☆☆ (2 звезды)</option>
+              <option value="1">★☆☆☆☆ (1 звезда)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <textarea id="reviewText" rows="3" placeholder="Ваш отзыв..." style="
+                width: 100%;
+                padding: 12px;
+                border-radius: 16px;
+                border: 2px solid var(--border-light);
+                background: var(--white);
+                font-size: 14px;
+              "></textarea>
+        </div>
+        <button class="btn" onclick="addNewReview()" style="
+              background: var(--blue);
+              color: white;
+              width: 100%;
+              padding: 12px;
+            ">
+          <i class="fas fa-paper-plane"></i> Добавить отзыв
+        </button>
+      </div>
+    </div>
+
+    <!-- СЕКЦИЯ "FAQ" (аккордеон) -->
+    <div id="faq" class="section">
+      <h2><i class="fas fa-question-circle"></i> Часто задаваемые вопросы</h2>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span><i class="fas fa-chalkboard-user"></i> Как проходят занятия с
+            логопедом?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-content">
+          Занятия проходят очно в нашем центре или онлайн. Длительность 45
+          минут. Логопед использует игровые методики.
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span><i class="fas fa-child"></i> С какого возраста можно
+            начинать?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-content">
+          Рекомендуемый возраст для занятий по азбуке - от 3 лет. Консультации
+          логопеда - с 2.5 лет.
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span><i class="fas fa-gift"></i> Есть ли бесплатная
+            консультация?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-content">
+          Да, при записи на абонемент предоставляется бесплатная 15-минутная
+          консультация.
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span><i class="fas fa-laptop"></i> Можно заниматься онлайн?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-content">
+          Да, все специалисты проводят онлайн-консультации через Zoom, Skype
+          или Telegram.
+        </div>
+      </div>
+    </div>
+
+    <!-- СЕКЦИЯ "КОНТАКТЫ" -->
+    <div id="contacts" class="section">
+      <h2><i class="fas fa-map-marker-alt"></i> Контакты</h2>
+      <div class="contacts-grid">
+        <div class="contact-info-card">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-pin"></i></div>
+            <div class="contact-details">
+              <h3>Адрес</h3>
+              <p>г. Казань, ул. Бутырская, д. 86, оф. 401</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div class="contact-details">
+              <h3>Телефон</h3>
+              <p>+7 (939) 344-51-70</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-details">
+              <h3>Email</h3>
+              <p>info@zveroazbuka.ru</p>
+            </div>
+          </div>
+          <!-- Социальные сети -->
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-telegram"></i> Telegram</a>
+            <a href="#" class="social-link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="#" class="social-link"><i class="fab fa-vk"></i> VK</a>
+          </div>
+        </div>
+        <!-- Карта (Яндекс.Карты) -->
+        <div class="map-container">
+          <iframe src="https://yandex.ru/map-widget/v1/?ll=49.106405,55.796127&z=16&pt=49.106405,55.796127,pm2rdm"
+            style="
+                width: 100%;
+                height: 100%;
+                border-radius: 20px;
+                min-height: 300px;
+                border: none;
+              "></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- СЕКЦИЯ "ОБРАТНАЯ СВЯЗЬ" -->
+    <div id="feedback" class="section">
+      <h2><i class="fas fa-envelope"></i> Обратная связь</h2>
+      <form class="feedback-form" id="feedbackForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ваше имя</label>
+            <input type="text" id="feedbackName" placeholder="Иван Иванов" required />
+          </div>
+          <div class="form-group">
+            <label>Телефон</label>
+            <input type="tel" id="feedbackPhone" placeholder="+7 (999) 123-45-67" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="feedbackEmail" placeholder="example@mail.ru" required />
+          </div>
+          <div class="form-group">
+            <label>Тема</label>
+            <select id="feedbackSubject">
+              <option>Вопрос о занятиях</option>
+              <option>Предложение</option>
+              <option>Сотрудничество</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Сообщение</label>
+          <textarea id="feedbackMessage" rows="4" placeholder="Ваш вопрос..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Отправить</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ==================== ПОДВАЛ (FOOTER) ==================== -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-info">
+        <p><i class="fas fa-map-marker-alt"></i> г. Казань, ул. Бутырская, д. 86, оф. 401</p>
+        <p><i class="fas fa-phone"></i> +7 (939) 344-51-70</p>
+        <p><i class="fas fa-envelope"></i> info@zveroazbuka.ru</p>
+      </div>
+      <div class="social-links">
+        <a href="#" class="social-link"><i class="fab fa-telegram"></i> Telegram</a>
+        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        <a href="#" class="social-link"><i class="fab fa-vk"></i> VK</a>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <i class="fas fa-copyright"></i> 2024–2026 ЧОУО «Учебно-консультационный центр "Перспектива"»
+    </div>
+  </div>
+</footer>
+  <!-- ==================== МОДАЛЬНОЕ ОКНО КОРЗИНЫ ==================== -->
+  <div id="cartModal" class="cart-modal">
+    <div class="cart-modal-content">
+      <div class="cart-modal-header">
+        <h2><i class="fas fa-shopping-cart"></i> Корзина</h2>
+        <button class="cart-modal-close" onclick="closeCartModal()">
+          &times;
+        </button>
+      </div>
+      <div id="cartItemsList" class="cart-items-list"></div>
+      <div id="cartTotalDisplay" class="cart-total"></div>
+
+      <!-- Форма оформления заказа -->
+      <form id="orderForm">
+        <div class="order-form-group">
+          <label>Ваше имя</label>
+          <input type="text" class="order-form-control" id="clientName" placeholder="Иван Иванов" required />
+        </div>
+        <div class="order-form-group">
+          <label>Телефон</label>
+          <input type="tel" class="order-form-control" id="clientPhone" placeholder="+7 (999) 123-45-67" required />
+        </div>
+        <div class="order-form-group">
+          <label>Email</label>
+          <input type="email" class="order-form-control" id="clientEmail" placeholder="example@mail.ru" />
+        </div>
+
+        <!-- Способы оплаты -->
+        <div class="order-form-group">
+          <label>Способ оплаты</label>
+          <div class="payment-methods">
+            <label class="payment-method">
+              <input type="radio" name="paymentType" value="cash" checked />
+              Наличные
+            </label>
+            <label class="payment-method">
+              <input type="radio" name="paymentType" value="card" /> Онлайн по
+              карте
+            </label>
+          </div>
+        </div>
+
+        <!-- Блок данных карты (показывается только при выборе оплаты картой) -->
+        <div id="cardDetailsBlock" style="display: none">
+          <div class="card-details">
+            <input type="text" class="order-form-control" placeholder="Номер карты" />
+            <div style="display: flex; gap: 10px; margin-top: 10px">
+              <input type="text" class="order-form-control" placeholder="MM/ГГ" />
+              <input type="password" class="order-form-control" placeholder="CVC" />
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="checkout-btn">Оформить заказ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ПОДКЛЮЧЕНИЕ СКРИПТОВ ==================== -->
+  <script src="./assets/js/main.js"></script>
+</body>
+
+</html>

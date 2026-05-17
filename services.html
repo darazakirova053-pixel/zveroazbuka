@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Услуги специалистов | ЗвероАзбука</title>
+  <!-- Подключение шрифтов и стилей -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="./assets/style/style.css" />
+</head>
+
+<body>
+  <!-- ==================== ШАПКА САЙТА (HEADER) ==================== -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="logo">Зверо<span>Азбука</span></a>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <ul class="nav-links" id="navMenu">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="news.html"><i class="fas fa-newspaper"></i> Новости</a></li>
+          <li>
+            <a href="catalog.html"><i class="fas fa-book"></i> Каталог букв</a>
+          </li>
+          <li>
+            <a href="services.html" class="active"><i class="fas fa-user-md"></i> Услуги специалистов</a>
+          </li>
+          <!-- Блок для НЕ залогиненных пользователей (показываем кнопки входа/регистрации) -->
+          <!-- Блок для НЕ залогиненных пользователей -->
+          <li class="auth-links">
+            <a href="login.html">Вход</a>
+            <a href="register.html">Регистрация</a>
+          </li>
+
+          <!-- Блок для ЗАЛОГИНЕННЫХ пользователей -->
+          <li class="user-menu">
+            <span class="user-name"></span>
+            <a href="profile.html">Профиль</a>
+            <button onclick="userLogout()" class="logout-btn">Выйти</button>
+          </li>
+          <li>
+            <button class="cart-icon" onclick="openCartModal()">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count" id="cartCount">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="theme-toggle" onclick="toggleTheme()">
+              <i class="fas fa-moon"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+  <main class="container">
+    <!-- ЗАГОЛОВОК СТРАНИЦЫ -->
+    <div class="page-header" style="text-align: center; margin: 30px 0">
+      <h1 style="font-size: 36px; color: var(--blue)">
+        <i class="fas fa-user-md"></i> Наши специалисты
+      </h1>
+      <p style="color: var(--gray)">
+        Профессиональная помощь логопедов, педагогов и психологов для вашего
+        ребенка
+      </p>
+    </div>
+
+    <!-- СЕТКА КАРТОЧЕК СПЕЦИАЛИСТОВ (заполняется через JS) -->
+    <div class="doctors-grid" id="doctorsGrid"></div>
+
+    <!-- ==================== КАЛЬКУЛЯТОР СТОИМОСТИ ==================== -->
+    <div class="calculator-section" id="calculatorSection">
+      <h2><i class="fas fa-calculator"></i> Калькулятор стоимости занятий</h2>
+      <div class="calculator-form">
+        <div class="form-row">
+          <!-- Выбор специалиста -->
+          <div class="order-form-group">
+            <label>Выберите специалиста</label>
+            <select id="calcDoctor" class="order-form-control">
+              <option value="1500">
+                Логопед-дефектолог (1500 ₽/занятие)
+              </option>
+              <option value="2000">Детский психолог (2000 ₽/занятие)</option>
+              <option value="1200">Педагог по чтению (1200 ₽/занятие)</option>
+              <option value="2500">Нейропсихолог (2500 ₽/занятие)</option>
+              <option value="1400">
+                Логопед-дефектолог (1400 ₽/занятие)
+              </option>
+              <option value="2200">Семейный психолог (2200 ₽/занятие)</option>
+            </select>
+          </div>
+          <!-- Количество занятий -->
+          <div class="order-form-group">
+            <label>Количество занятий</label>
+            <input type="number" id="calcCount" class="order-form-control" value="4" min="1" max="50" />
+          </div>
+        </div>
+        <div class="form-row">
+          <!-- Скидка в процентах -->
+          <div class="order-form-group">
+            <label>Скидка (%)</label>
+            <input type="number" id="calcDiscount" class="order-form-control" value="0" min="0" max="100" />
+          </div>
+          <!-- Результат расчета -->
+          <div class="order-form-group">
+            <label>Итоговая стоимость</label>
+            <div class="calc-result" id="calcResult">6 000 ₽</div>
+          </div>
+        </div>
+        <button class="btn" onclick="calculateCost()" style="
+              background: var(--blue);
+              color: white;
+              width: 100%;
+              margin-top: 15px;
+            ">
+          Рассчитать стоимость
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== ПОДВАЛ (FOOTER) ==================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-info">
+          <p><i class="fas fa-map-marker-alt"></i> г. Казань, ул. Бутырская, д. 86, оф. 401</p>
+          <p><i class="fas fa-phone"></i> +7 (939) 344-51-70</p>
+          <p><i class="fas fa-envelope"></i> info@zveroazbuka.ru</p>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-telegram"></i> Telegram</a>
+          <a href="#" class="social-link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <a href="#" class="social-link"><i class="fab fa-vk"></i> VK</a>
+        </div>
+      </div>
+      <div class="footer-copyright">
+        <i class="fas fa-copyright"></i> 2024–2026 ЧОУО «Учебно-консультационный центр "Перспектива"»
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО КОРЗИНЫ ==================== -->
+  <div id="cartModal" class="cart-modal">
+    <div class="cart-modal-content">
+      <div class="cart-modal-header">
+        <h2><i class="fas fa-shopping-cart"></i> Корзина</h2>
+        <button class="cart-modal-close" onclick="closeCartModal()">
+          &times;
+        </button>
+      </div>
+      <div id="cartItemsList" class="cart-items-list"></div>
+      <div id="cartTotalDisplay" class="cart-total"></div>
+
+      <form id="orderForm">
+        <div class="order-form-group">
+          <label>Ваше имя</label>
+          <input type="text" class="order-form-control" id="clientName" placeholder="Иван Иванов" required />
+        </div>
+        <div class="order-form-group">
+          <label>Телефон</label>
+          <input type="tel" class="order-form-control" id="clientPhone" placeholder="+7 (999) 123-45-67" required />
+        </div>
+        <div class="order-form-group">
+          <label>Email</label>
+          <input type="email" class="order-form-control" id="clientEmail" placeholder="example@mail.ru" />
+        </div>
+
+        <div class="order-form-group">
+          <label>Способ оплаты</label>
+          <div class="payment-methods">
+            <label class="payment-method"><input type="radio" name="paymentType" value="cash" checked />
+              Наличные</label>
+            <label class="payment-method"><input type="radio" name="paymentType" value="card" /> Онлайн
+              по карте</label>
+          </div>
+        </div>
+
+        <div id="cardDetailsBlock" style="display: none">
+          <div class="card-details">
+            <input type="text" class="order-form-control" placeholder="Номер карты" />
+            <div style="display: flex; gap: 10px; margin-top: 10px">
+              <input type="text" class="order-form-control" placeholder="MM/ГГ" />
+              <input type="password" class="order-form-control" placeholder="CVC" />
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="checkout-btn">Оформить заказ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО СПЕЦИАЛИСТА ==================== -->
+  <div id="specialistModal" class="specialist-modal">
+    <div class="specialist-modal-content">
+      <div class="specialist-modal-header">
+        <h2 id="modalTitle">Информация о специалисте</h2>
+        <button class="specialist-modal-close" onclick="closeSpecialistModal()">
+          &times;
+        </button>
+      </div>
+      <div class="specialist-modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ПОДКЛЮЧЕНИЕ СКРИПТОВ ==================== -->
+  <script src="./assets/js/main.js"></script>
+</body>
+
+</html>
